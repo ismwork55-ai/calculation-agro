@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сорные растения в агроценозе: расчёт и графики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#f6f2e8;--card:#fffdf8;--ink:#1d2a22;--muted:#5d6a60;--line:#d9d2c0;--grid:#e7e1d0;--accent:#2f6b3f;--soft:#e3ecdc;--warn:#a4481f;--hd:'Literata',Georgia,serif;--bd:'Manrope',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141b16;--card:#1c261f;--ink:#e9eee6;--muted:#9fb0a2;--line:#33443a;--grid:#2a3830;--accent:#7cc38c;--soft:#22362a;--warn:#e69a72;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141b16;--card:#1c261f;--ink:#e9eee6;--muted:#9fb0a2;--line:#33443a;--grid:#2a3830;--accent:#7cc38c;--soft:#22362a;--warn:#e69a72;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--bd)}
+main{max-width:900px;margin:0 auto;padding:28px 16px 48px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font:600 clamp(24px,5.5vw,36px)/1.15 var(--hd);margin:6px 0 10px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{font:600 14px var(--bd);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font:600 18px var(--hd);margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button{font:600 13px var(--bd);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.seg button.add,.add{font:600 13px var(--bd);color:var(--accent);background:none;border:1px dashed var(--accent);border-radius:999px;padding:7px 14px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:600 22px var(--hd)}
+.stat span{font-size:12px;color:var(--muted)}
+figure{margin:0}
+figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+svg.ch{width:100%;height:auto;display:block}
+.ax{font:11px var(--bd);fill:var(--muted)}
+.axt{font:600 11.5px var(--bd);fill:var(--ink)}
+.gl{stroke:var(--grid);stroke-width:1}
+.ln{fill:none;stroke:var(--ink);stroke-width:2}
+.mk{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
+.mh{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.gd{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+.pt{fill:var(--accent);stroke:var(--card);stroke-width:2.5}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;margin-top:10px}
+.lg i{display:inline-block;width:30px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
+.lg i.d{border-top-style:dashed}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+thead th{font-size:12px;color:var(--muted);font-weight:600;text-align:right}
+th[scope="row"],thead th:first-child{text-align:left;font-weight:500}
+td.c{color:var(--muted)}
+tr.sec td{text-align:left;background:var(--soft);font-weight:700;font-size:12px;letter-spacing:.03em;color:var(--accent);padding:6px 8px}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input.y{width:62px;text-align:right}
+input.yr{width:66px;text-align:right;font-weight:600}
+input.dy{width:54px;text-align:right}
+.yh{display:inline-flex;align-items:center;gap:0}
+#tb2 input.nm{width:100%;min-width:180px;text-align:left;font-style:italic}
+#tb2 input.fq,#tb3 input{width:80px;text-align:right}
+#tb2 td{text-align:left;vertical-align:top}
+.st{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.st.w{color:var(--warn)}
+.x{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.pie{display:grid;gap:14px;grid-template-columns:1fr;align-items:center}
+@media(min-width:680px){.pie{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.pie svg{max-width:380px;margin:0 auto}
+.pl{stroke:var(--ink);stroke-width:1.4}.pf{fill:var(--ink)}.pbg{fill:var(--card)}
+.sl{stroke:var(--ink);stroke-width:1.4}
+.lb{font:600 12px var(--bd);fill:var(--ink)}
+ul.leg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.leg li{display:flex;align-items:center;gap:10px;font-size:14px}
+ul.leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.note.w{color:var(--warn)}
+.fl{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.fl input{width:100%;margin-top:3px}
+.gr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gr input{flex:1}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px;font-size:13px}
+.dict h4{margin:0 0 4px;font:600 14px var(--hd)}
+.dict p{margin:0 0 3px;color:var(--muted)}.dict em{color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="pt0" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="pbg" width="7" height="7"/><line class="pl" x1="0" y1="0" x2="0" y2="7"/></pattern>
+<pattern id="pt1" width="8" height="8" patternUnits="userSpaceOnUse"><rect class="pbg" width="8" height="8"/><circle class="pf" cx="4" cy="4" r="1.4"/></pattern>
+<pattern id="pt2" width="8" height="8" patternUnits="userSpaceOnUse"><rect class="pbg" width="8" height="8"/><line class="pl" x1="0" y1="4" x2="8" y2="4"/><line class="pl" x1="4" y1="0" x2="4" y2="8"/></pattern>
+<pattern id="pt3" width="6" height="6" patternUnits="userSpaceOnUse"><rect class="pbg" width="6" height="6"/><line class="pl" x1="0" y1="3" x2="6" y2="3"/></pattern>
+<pattern id="pt4" width="4" height="4" patternUnits="userSpaceOnUse"><rect class="pf" width="4" height="4"/></pattern>
+<pattern id="pt5" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="pbg" width="5" height="5"/><line class="pl" x1="0" y1="0" x2="0" y2="5"/></pattern>
+<pattern id="pt6" width="6" height="6" patternUnits="userSpaceOnUse"><rect class="pbg" width="6" height="6"/><line class="pl" x1="3" y1="0" x2="3" y2="6"/></pattern>
+<pattern id="pt7" width="11" height="11" patternUnits="userSpaceOnUse"><rect class="pbg" width="11" height="11"/><circle class="pl" cx="5.5" cy="5.5" r="2.6" fill="none"/></pattern>
+</defs></svg>
+<main>
+<div class="eyebrow">Программа ЭВМ · Гербология</div>
+<h1>Сорные растения в агроценозе</h1>
+<p class="lead">Введите данные опыта: критический период вредоносности и круговая диаграмма по биологическим группам строятся автоматически. Годы, сроки ухода, культуры, группы и подписи можно менять и добавлять. Значения вставляются из Excel.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="t1">Критический период</button>
+<button role="tab" aria-selected="false" data-tab="t2">Биологические группы</button>
+</div>
+
+<section id="t1">
+<div class="seg" id="crops"></div>
+<div class="card">
+<h2>График критического периода</h2>
+<p class="sub">По вертикали — средняя урожайность, по горизонтали — продолжительность приёмов ухода. Критический период — на пересечении двух кривых.</p>
+<label class="fl">Культура, сорт<input id="cname"></label>
+<div class="stats" id="stats"></div>
+<figure><svg class="ch" id="c1" viewBox="0 0 640 380" role="img" aria-label="График критического периода"></svg>
+<figcaption id="cap1"></figcaption></figure>
+<div class="lg"><span><i></i>Уход: посев чистый до указанного дня</span><span><i class="d"></i>Засорение до указанного дня</span></div>
+<details id="opts"><summary>Параметры и подписи графика</summary>
+<label class="fl" style="margin-top:10px">Подпись под рисунком<input id="cap1v" value="Рис. 1. Критический период вредоносности сорных растений в посевах"></label>
+<label class="fl">Подпись оси X<input id="ax" value="Продолжительность приёмов ухода, дней от всходов"></label>
+<label class="fl">Подпись оси Y<input id="ay" value="Урожайность, т/га"></label>
+<label class="fl">Точка отсчёта в строках таблицы<input id="suf" value="от всходов"></label>
+</details>
+</div>
+<div class="card">
+<h2>Урожайность, т/га</h2>
+<p class="sub">Годы и сроки (дни) редактируются прямо в таблице. Среднее, процент от контроля и потери считаются сами. Контроль — «чистый всю вегетацию».</p>
+<div class="tw"><table><thead id="th1"></thead><tbody id="tb1"></tbody></table></div>
+<div class="acts">
+<button class="add" id="addy">+ Год</button><button class="add" id="addd">+ Срок ухода</button>
+<button class="add" id="ex1">Загрузить пример</button><button class="add" id="cl1">Очистить значения</button>
+</div>
+</div>
+</section>
+
+<section id="t2" hidden>
+<div class="card">
+<h2>Биологические группы</h2>
+<p class="sub">Названия можно менять. Группы 7 и 8 — свои: для них вид выбирается вручную. Всего до 8 групп.</p>
+<div id="gn"></div>
+<button class="add" id="addg">+ Добавить группу</button>
+</div>
+<div class="seg" id="modes">
+<button class="on" data-mode="sp">По видам (группировка автоматическая)</button>
+<button data-mode="gr">Уже сгруппировано</button>
+<button class="add" id="ex2">Загрузить пример</button><button class="add" id="cl2">Очистить таблицу</button>
+</div>
+<div class="card" id="m-sp">
+<h2>Виды сорняков и частота встречаемости</h2>
+<p class="sub">Впишите латинское или русское название и частоту, %. Группа определится по справочнику.</p>
+<div class="tw"><table><thead><tr><th>Вид сорняка</th><th>Частота, %</th><th style="text-align:left">Биологическая группа</th><th></th></tr></thead><tbody id="tb2"></tbody></table></div>
+<datalist id="spl"></datalist>
+<div class="acts"><button class="add" id="add">+ Добавить вид</button></div>
+<p class="note w" id="miss" hidden></p>
+<details><summary>Справочник: какие виды программа знает</summary><div class="dict" id="dict"></div></details>
+</div>
+<div class="card" id="m-gr" hidden>
+<h2>Частота встречаемости по группам, %</h2>
+<p class="sub">Введите итоговые значения по каждой группе.</p>
+<div class="tw"><table style="min-width:0"><tbody id="tb3"></tbody></table></div>
+</div>
+<div class="card">
+<h2>Круговая диаграмма (чёрно-белая)</h2>
+<div class="pie"><svg class="ch" id="c2" viewBox="0 0 360 360" role="img" aria-label="Круговая диаграмма"></svg><ul class="leg" id="leg"></ul></div>
+<p class="note" id="tot"></p>
+<label class="fl" style="margin-top:12px">Подпись под рисунком<input id="cap2" value="Рис. 2. Частота встречаемости сорной растительности в посевах, %"></label>
+<figcaption id="cap2o"></figcaption>
+</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const fmt=(n,d=2)=>(n===null||!isFinite(n))?'—':n.toFixed(d).replace('.',',');
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?null:x};
+const mean=a=>{const v=a.map(num).filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+
+/* ---------- Критический период ---------- */
+let YEARS=['2022','2023','2024','2025'],DAYS=[10,20,30,40,50],cur=0;
+const blankRow=()=>YEARS.map(()=> '');
+const mk=name=>({name,f:DAYS.map(blankRow),c:blankRow(),w:DAYS.map(blankRow),z:blankRow()});
+const rowsOf=c=>[...c.f,c.c,...c.w,c.z];
+let crops=[mk('Мята перечная, сорт Розовская Арома'),mk('Мята полевая, сорт Памяти Кириченко')];
+const SUF=()=>$('#suf').value.trim();
+const px=s=>s.split('|').map(r=>r.split(' '));
+const EX=[['Мята перечная, сорт Розовская Арома',px('12,97 13,81 12,30 14,05|15,22 14,96 13,43 14,75|16,26 15,51 14,14 15,14|16,78 16,11 14,81 16,34|17,14 16,66 15,58 17,09|17,30 17,00 16,40 17,70|16,98 16,84 15,30 17,16|15,12 14,77 13,45 15,46|12,97 12,75 12,30 14,74|12,42 12,07 11,64 13,11|11,42 11,22 10,82 11,90|9,68 9,52 9,18 10,02')],
+['Мята полевая, сорт Памяти Кириченко',px('9,22 9,05 8,70 9,68|10,16 10,52 9,80 10,83|11,84 11,46 10,43 11,56|12,52 12,29 11,29 12,57|13,06 13,03 12,04 13,07|13,61 13,40 12,80 13,99|13,07 12,86 12,29 13,02|11,29 11,26 10,75 11,78|10,61 10,45 9,98 11,04|9,93 9,78 9,14 10,21|9,39 9,25 8,46 9,56|8,30 8,17 7,81 8,52')]];
+function loadEx(){
+YEARS=['2022','2023','2024','2025'];DAYS=[10,20,30,40,50];cur=0;
+crops=EX.map(([name,r])=>({name,f:r.slice(0,5),c:r[5],w:r.slice(6,11),z:r[11]}));
+renderAll1();
+}
+function renderCrops(){
+$('#crops').innerHTML=crops.map((c,i)=>`<button class="${i==cur?'on':''}" data-c="${i}">${esc(c.name.trim()||'Без названия')}</button>`).join('')+'<button class="add" id="addc">+ Культура</button>'+(crops.length>1?'<button class="add" id="delc">Удалить выбранную</button>':'');
+}
+function renderAll1(){renderCrops();$('#cname').value=crops[cur].name;renderT1()}
+function renderT1(){
+const cr=crops[cur],n=DAYS.length,ny=YEARS.length,R=rowsOf(cr),sf=SUF();
+$('#th1').innerHTML=`<tr><th>Начало ухода в агроценозе, дней</th>${YEARS.map((y,k)=>`<th><span class="yh"><input class="yr" data-k="${k}" value="${esc(y)}" aria-label="Год"><button class="x" data-dy="${k}" aria-label="Удалить год">×</button></span></th>`).join('')}<th>Среднее</th><th>% от контроля</th><th>Потери, %</th></tr>`;
+const dv=j=>isFinite(DAYS[j])?DAYS[j]:'';
+let h='';
+R.forEach((arr,i)=>{
+  let lab;
+  if(i<n)lab=`<input class="dy" data-j="${i}" inputmode="numeric" value="${dv(i)}" aria-label="Срок, дней"> ${esc(sf)}<button class="x" data-dd="${i}" aria-label="Удалить срок">×</button>`;
+  else if(i==n)lab='Агроценоз чистый всю вегетацию';
+  else if(i<=2*n)lab=`<input class="dy" data-j="${i-n-1}" inputmode="numeric" value="${dv(i-n-1)}" aria-label="Срок, дней"> ${esc(sf)} засор.`;
+  else lab='Засор. всю вегетацию';
+  if(i==0)h+=`<tr class="sec"><td colspan="${ny+4}">Период ухода: посев чистый до указанного дня</td></tr>`;
+  if(i==n+1)h+=`<tr class="sec"><td colspan="${ny+4}">Период засорения: посев засорён до указанного дня</td></tr>`;
+  h+=`<tr><th scope="row">${lab}</th>${arr.map((v,k)=>`<td><input class="y" inputmode="decimal" data-r="${i}" data-k="${k}" value="${esc(v)}" aria-label="Значение"></td>`).join('')}<td class="c" id="a${i}"></td><td class="c" id="p${i}"></td><td class="c" id="l${i}"></td></tr>`;
+});
+$('#tb1').innerHTML=h;calc();
+}
+function calc(){
+const n=DAYS.length,R=rowsOf(crops[cur]),av=R.map(mean),ctrl=av[n];
+R.forEach((_,i)=>{
+  const p=av[i]!==null&&ctrl?av[i]/ctrl*100:null;
+  $('#a'+i).textContent=fmt(av[i]);$('#p'+i).textContent=fmt(p);$('#l'+i).textContent=p===null?'—':fmt(100-p);
+});
+draw1(av,n);
+}
+function draw1(av,n){
+const svg=$('#c1'),st=$('#stats'),name=crops[cur].name.trim();
+$('#cap1').textContent=$('#cap1v').value+(name?': '+name:'');
+const ord=DAYS.map((_,j)=>j).filter(j=>isFinite(DAYS[j])&&DAYS[j]>0).sort((a,b)=>DAYS[a]-DAYS[b]);
+const ctrl=av[n],full=av[2*n+1];
+if(!ord.length||[ctrl,full,...ord.map(j=>av[j]),...ord.map(j=>av[n+1+j])].some(v=>v===null)){svg.innerHTML='';st.innerHTML='<div class="stat"><span>Заполните все значения таблицы и сроки ухода</span></div>';return}
+const free=[full,...ord.map(j=>av[j])],weedy=[ctrl,...ord.map(j=>av[n+1+j])],xs=[0,...ord.map(j=>DAYS[j])],xm=xs[xs.length-1];
+const W=640,H=380,L=54,R=18,T=18,B=48,all=[...free,...weedy];
+const y0=Math.floor(Math.min(...all)-.5),y1=Math.ceil(Math.max(...all)+.5),step=(y1-y0)>8?2:1;
+const sx=x=>L+x/xm*(W-L-R),sy=y=>H-B-(y-y0)/(y1-y0)*(H-T-B);
+let g='';
+for(let y=y0;y<=y1;y+=step)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${sy(y)}" y2="${sy(y)}"/><text class="ax" x="${L-8}" y="${sy(y)+4}" text-anchor="end">${y}</text>`;
+xs.forEach(x=>g+=`<line class="gl" x1="${sx(x)}" x2="${sx(x)}" y1="${T}" y2="${H-B}"/><text class="ax" x="${sx(x)}" y="${H-B+18}" text-anchor="middle">${x}</text>`);
+g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" stroke="var(--ink)"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--ink)"/>`;
+g+=`<text class="axt" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">${esc($('#ax').value)}</text><text class="axt" transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${esc($('#ay').value)}</text>`;
+const pts=a=>a.map((v,i)=>sx(xs[i])+','+sy(v)).join(' ');
+g+=`<polyline class="ln" points="${pts(free)}"/><polyline class="ln" stroke-dasharray="7 5" points="${pts(weedy)}"/>`;
+free.forEach((v,i)=>g+=`<circle class="mk" cx="${sx(xs[i])}" cy="${sy(v)}" r="4.5"><title>Чисто ${xs[i]} дн.: ${fmt(v)}</title></circle>`);
+weedy.forEach((v,i)=>g+=`<rect class="mh" x="${sx(xs[i])-4}" y="${sy(v)-4}" width="8" height="8"><title>Засорено ${xs[i]} дн.: ${fmt(v)}</title></rect>`);
+let cx=null;
+for(let i=0;i<xs.length-1;i++){
+  const d0=free[i]-weedy[i],d1=free[i+1]-weedy[i+1];
+  if(d0===0||d0*d1<0){const t=d0/(d0-d1);cx={x:xs[i]+t*(xs[i+1]-xs[i]),y:free[i]+t*(free[i+1]-free[i])};break}
+}
+if(cx){
+  g+=`<line class="gd" x1="${sx(cx.x)}" x2="${sx(cx.x)}" y1="${sy(cx.y)}" y2="${H-B}"/><line class="gd" x1="${L}" x2="${sx(cx.x)}" y1="${sy(cx.y)}" y2="${sy(cx.y)}"/><circle class="pt" cx="${sx(cx.x)}" cy="${sy(cx.y)}" r="7"/>`;
+  st.innerHTML=`<div class="stat"><b>${fmt(cx.x,1)} дн.</b><span>Пересечение кривых${SUF()?' ('+esc(SUF())+')':''}</span></div><div class="stat"><b>${fmt(cx.y)}</b><span>Урожайность в этой точке</span></div><div class="stat"><b>${fmt((ctrl-cx.y)/ctrl*100,1)} %</b><span>Потери к чистому контролю</span></div>`;
+}else st.innerHTML='<div class="stat"><span>Кривые не пересекаются на этом интервале</span></div>';
+svg.innerHTML=g;
+}
+
+/* ---------- Биологические группы ---------- */
+let G=['Ранние яровые','Поздние яровые','Зимующие','Корнеотпрысковые','Корневищные','Стержнекорневые'];
+const raw=[['Galeopsis','tetrahit','пикульник обыкновенный',0],['Chenopodium','album','марь белая',0],['Matricaria','discoidea','ромашка дисковидная|ромашка пахучая',0],
+['Amaranthus','spp','щирица',1],['Echinochloa','crus-galli','ежовник обыкновенный|куриное просо',1],['Setaria','viridis','щетинник зелёный',1],['Ambrosia','spp','амброзия',1],['Galinsoga','parviflora','галинзога мелкоцветковая',1],['Setaria','pumila','щетинник сизый',1],['Abutilon','theophrasti','канатник Теофраста|абутилон',1],['Solanum','nigrum','паслён чёрный',1],['Portulaca','oleracea','портулак огородный',1],
+['Stellaria','media','звездчатка средняя|мокрица',2],['Galium','aparine','подмаренник цепкий',2],['Papaver','rhoeas','мак-самосейка',2],
+['Cirsium','arvense','бодяк полевой|розовый осот',3],['Sonchus','arvensis','осот полевой|жёлтый осот',3],['Convolvulus','arvensis','вьюнок полевой',3],['Coronilla','varia','вязель пёстрый',3],
+['Cynodon','dactylon','свинорой пальчатый',4],['Sorghum','hal
