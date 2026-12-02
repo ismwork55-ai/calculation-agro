@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AGRO ANALYTICS — инструмент анализа агроценозов и сорной растительности">
+  <title>AGRO ANALYTICS — анализ агроценозов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AGRO ANALYTICS">
+        <span class="brand-mark">A</span><span><b>AGRO</b><small>ANALYTICS</small></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="nav-item active" data-page="overview"><span class="nav-icon">⌂</span> Обзор</button>
+      <button class="nav-item" data-page="critical"><span class="nav-icon">⌁</span> Критический период</button>
+      <button class="nav-item" data-page="weeds"><span class="nav-icon">◉</span> Биологические группы</button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="online-dot"></span><span><b>Локальная работа</b><small>Данные хранятся в этом браузере</small></span></div>
+        <div class="version">AGRO ANALYTICS <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumbs">Исследовательская платформа <span>/</span> <b id="crumb">Обзор</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Система готова</span></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> ИНСТРУМЕНТ ДЛЯ НАУЧНЫХ ИССЛЕДОВАНИЙ</div>
+            <h1>Анализ агроценозов<br><em>и сорной растительности</em></h1>
+            <p>Обрабатывайте экспериментальные данные, определяйте критические периоды и формируйте наглядные научные графики.</p>
+            <button class="primary-btn" data-go="critical">Начать работу <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+            <div class="plant-stem"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div><div class="leaf leaf-d"></div>
+            <div class="art-caption">DATA · RESEARCH · AGRONOMY</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow muted">МОДУЛИ ПЛАТФОРМЫ</div><h2>Выберите инструмент</h2></div><span class="muted small">2 аналитических модуля</span></div>
+        <div class="module-grid">
+          <article class="module-card" data-go="critical">
+            <div class="module-icon green">⌁</div><div class="card-tag">МОДУЛЬ 01</div>
+            <h3>Критический период вредоносности</h3>
+            <p>Анализ урожайности чистого и засорённого агроценоза, расчёт потерь и определение точки пересечения графиков.</p>
+            <div class="card-footer"><span>Таблицы · Линейные графики</span><b>→</b></div>
+          </article>
+          <article class="module-card" data-go="weeds">
+            <div class="module-icon blue">◉</div><div class="card-tag">МОДУЛЬ 02</div>
+            <h3>Биологические группы сорняков</h3>
+            <p>Распределение видов по биологическим группам, расчёт встречаемости и построение чёрно-белых диаграмм.</p>
+            <div class="card-footer"><span>Классификация · Диаграммы</span><b>→</b></div>
+          </article>
+        </div>
+        <div class="info-strip"><div class="info-symbol">i</div><div><b>Ваши исследования остаются под контролем</b><p>Проекты сохраняются в локальном хранилище браузера. Для переноса на другой компьютер используйте экспорт данных.</p></div></div>
+      </section>
+
+      <section class="page" id="page-critical">
+        <div class="page-title-row"><div><div class="eyebrow muted">МОДУЛЬ 01 / АНАЛИЗ УРОЖАЙНОСТИ</div><h1>Критический период вредоносности</h1><p class="lead">Сравнение динамики урожайности чистого и засорённого агроценоза.</p></div><button class="secondary-btn" id="resetCritical">↺ Сбросить пример</button></div>
+        <div class="toolbar">
+          <div class="field"><label for="cropName">Культура</label><input id="cropName" value="Мята перечная"></div>
+          <div class="field"><label for="varietyName">Сорт</label><input id="varietyName" value="Розовская Арома"></div>
+          <div class="field"><label for="periodUnit">Единица срока</label><select id="periodUnit"><option>Дней после всходов</option><option>Дней после посева</option><option>Дней после высадки</option></select></div>
+        </div>
+        <div class="content-grid">
+          <div class="panel table-panel">
+            <div class="panel-head"><div><h3>Экспериментальные данные</h3><p>Введите значения урожайности в процентах от контроля</p></div><div class="head-actions"><button class="tiny-btn" id="addCriticalRow">＋ Строка</button><button class="tiny-btn" id="importCritical">↑ Excel</button><input type="file" id="criticalFile" accept=".xlsx,.xls,.csv" hidden></div></div>
+            <div class="table-wrap"><table class="data-table" id="criticalTable"><thead><tr><th>Срок, дни</th><th>Чистый агроценоз, %</th><th>Засорённый агроценоз, %</th><th></th></tr></thead><tbody></tbody></table></div>
+            <div class="table-hint">Можно редактировать значения, добавлять строки или импортировать таблицу Excel.</div>
+            <div class="panel-actions"><button class="secondary-btn" id="exportCritical">↓ Скачать Excel</button><button class="primary-btn" id="updateCritical">Обновить расчёт <span>→</span></button></div>
+          </div>
+          <div class="panel result-panel">
+            <div class="panel-head"><div><h3>Результат анализа</h3><p>Автоматический расчёт по введённым точкам</p></div><span class="result-mark">✓</span></div>
+            <div class="metric"><span>Расчётная точка пересечения</span><strong id="intersection">—</strong><small id="intersectionNote">Ожидание данных</small></div>
+            <div class="metric-row"><div class="mini-metric"><span>Чистый агроценоз</span><b id="cleanLast">—</b></div><div class="mini-metric"><span>Засорённый агроценоз</span><b id="weedyLast">—</b></div></div>
+            <div class="result-explain" id="criticalExplanation">Точка пересечения определяется линейной интерполяцией между соседними экспериментальными сроками, если линии меняются местами.</div>
+          </div>
+        </div>
+        <div class="panel chart-panel"><div class="panel-head"><div><h3>Динамика урожайности</h3><p id="criticalChartSubtitle">Мята перечная · сорт Розовская Арома</p></div><button class="tiny-btn" id="downloadCriticalPng">↓ PNG</button></div><div class="chart-area"><canvas id="criticalChart"></canvas></div><div class="chart-legend"><span><i class="legend-line green-line"></i> Чистый агроценоз</span><span><i class="legend-line orange-line"></i> Засорённый агроценоз</span><span><i class="legend-dash"></i> Расчётная точка пересечения</span></div></div>
+      </section>
+
+      <section class="page" id="page-weeds">
+        <div class="page-title-row"><div><div class="eyebrow muted">МОДУЛЬ 02 / БОТАНИЧЕСКИЙ АНАЛИЗ</div><h1>Биологические группы сорняков</h1><p class="lead">Сгруппируйте виды автоматически по справочнику или задайте группы вручную.</p></div><button class="secondary-btn" id="resetWeeds">↺ Загрузить пример</button></div>
+        <div class="tabs"><button class="tab active" data-tab="auto">Автоматическая классификация</button><button class="tab" data-tab="manual">Ручной ввод групп</button></div>
+        <div class="tab-content active" id="tab-auto">
+          <div class="panel">
+            <div class="panel-head"><div><h3>Список видов растений</h3><p>Укажите название и частоту встречаемости. Группа определяется по справочнику.</p></div><div class="head-actions"><button class="tiny-btn" id="importWeeds">↑ Excel</button><input type="file" id="weedsFile" accept=".xlsx,.xls,.csv" hidden><button class="tiny-btn" id="addWeed">＋ Добавить вид</button></div></div>
+            <div class="table-wrap"><table class="data-table" id="weedsTable"><thead><tr><th>Название сорного растения</th><th>Частота встречаемости, %</th><th>Биологическая группа</th><th></th></tr></thead><tbody></tbody></table></div>
+            <div class="panel-actions"><button class="secondary-btn" id="exportWeeds">↓ Скачать Excel</button><button class="primary-btn" id="classifyWeeds">Сгруппировать и построить <span>→</span></button></div>
+          </div>
+          <div class="info-strip compact"><div class="info-symbol">i</div><div><b>Справочник можно расширять</b><p>Если вид не найден, выберите группу вручную в строке или добавьте соответствие в справочник ниже. Автоматическое определение основано только на внесённых соответствиях.</p></div></div>
+          <div class="panel chart-panel"><div class="panel-head"><div><h3>Соотношение биологических групп</h3><p>Распределение по суммарной частоте встречаемости</p></div><div class="head-actions"><button class="tiny-btn" id="downloadWeedPng">↓ PNG</button><button class="tiny-btn" id="downloadWeedSvg" title="Печать диаграммы">Печать / PDF</button></div></div><div class="weed-chart-layout"><div class="weed-chart-wrap"><canvas id="weedChart"></canvas></div><div class="group-legend" id="weedLegend"></div></div></div>
+        </div>
+        <div class="tab-content" id="tab-manual">
+          <div class="panel">
+            <div class="panel-head"><div><h3>Ввод биологических групп</h3><p>Введите название группы и процент встречаемости.</p></div><button class="tiny-btn" id="addGroup">＋ Добавить группу</button></div>
+            <div class="table-wrap"><table class="data-table" id="groupsTable"><thead><tr><th>Биологическая группа</th><th>Частота встречаемости, %</th><th></th></tr></thead><tbody></tbody></table></div>
+            <div class="manual-total"><span>Сумма введённых значений</span><b id="manualTotal">100,00%</b><span id="manualWarning" class="total-ok">Сумма близка к 100%</span></div>
+            <div class="panel-actions"><button class="secondary-btn" id="exportGroups">↓ Скачать Excel</button><button class="primary-btn" id="buildManualChart">Построить диаграмму <span>→</span></button></div>
+          </div>
+          <div class="panel chart-panel"><div class="panel-head"><div><h3>Диаграмма биологических групп</h3><p>Чёрно-белое оформление с различными текстурами в легенде</p></div><button class="tiny-btn" id="downloadManualPng">↓ PNG</button></div><div class="weed-chart-layout"><div class="weed-chart-wrap"><canvas id="manualChart"></canvas></div><div class="group-legend" id="manualLegend"></div></div></div>
+        </div>
+        <div class="panel dictionary-panel">
+          <div class="panel-head"><div><h3>Справочник сорных растений</h3><p>Соответствие видов биологическим группам</p></div><button class="tiny-btn" id="addDictionary">＋ Добавить соответствие</button></div>
+          <div class="dictionary-list" id="dictionaryList"></div>
+        </div>
+      </section>
+      <footer class="footer"><span>AGRO ANALYTICS</span><span>Инструмент исследовательской работы · 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
